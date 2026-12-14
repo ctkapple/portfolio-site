@@ -1,0 +1,236 @@
+/* Apartment search snapshot: standalone styles in the site's dark theme.
+   The block of rules after the theme is the original dashboard's, unchanged,
+   reading the variables defined here. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../../assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../../assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../../assets/fonts/quicksand-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0A;
+  --surface: #121114;
+  --text: #F5F5F0;
+  --text-dim: #8A8A85;
+  --line: rgba(245, 245, 240, .10);
+  --violet-glow: #9B84D9;
+  --display: 'Quicksand', 'Trebuchet MS', sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
+  /* Names the dashboard rules expect. */
+  --font-anthropic-sans: var(--body);
+  --font-anthropic-serif: var(--display);
+  --color-bg: var(--bg);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-dim);
+  --color-panel: var(--surface);
+  --color-border-line: var(--line);
+  --color-ok: #7AC138;
+  --color-warn: #E8C368;
+  --color-danger: #E5634B;
+  --cds-text-secondary: #A3A39E;
+  --cds-surface-popover: #1A191D;
+  --cds-border: rgba(245, 245, 240, .16);
+  --cds-shadow-popover: 0 10px 30px rgba(0, 0, 0, .55);
+  --cds-chart-axis: rgba(245, 245, 240, .28);
+  --cds-chart-grid: rgba(245, 245, 240, .07);
+  --cds-radius: 10px;
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 14px;
+  --cds-gap-lg: 22px;
+  --cds-pad-xs: 4px;
+  --cds-pad-sm: 8px;
+  --cds-pad-md: 14px;
+  --cds-pad-lg: 20px;
+  --cds-font-size-caption: 12.5px;
+  --cds-font-size-body: 14.5px;
+  --cds-font-size-heading: 18px;
+  --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--violet-glow); }
+a:hover { color: #B9A8E6; }
+select, input[type=checkbox] { accent-color: var(--violet-glow); }
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.page { max-width: 1280px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 64px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  font-size: 13px; color: var(--text-dim); margin-bottom: 28px;
+}
+.topbar a { color: var(--text-dim); text-decoration: none; font-family: var(--display); font-weight: 600; letter-spacing: .02em; }
+.topbar a:hover { color: var(--text); }
+.snap { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+
+/* ---- Original dashboard rules ---- */
+.apt{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.apt h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.apt h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.apt .lede{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);max-width:70ch}
+.apt .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.apt .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.apt .kpi-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.apt .kpi-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:var(--cds-gap-xs)}
+.apt .kpi-val.kpi-name{font-size:var(--cds-font-size-heading);line-height:1.25}
+.apt .kpi-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.apt .controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;font-size:var(--cds-font-size-body)}
+.apt .controls label{display:flex;gap:var(--cds-gap-xs);align-items:center}
+.apt .chart-box{position:relative;min-height:320px}
+.apt .chart-box svg{display:block;width:100%}
+.apt .chart-box text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.apt .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);max-width:240px;z-index:200}
+.apt .tip .muted{color:var(--cds-text-secondary)}
+.apt .table-wrap{overflow-x:auto}
+.apt table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.apt th,.apt td{text-align:left;padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.apt th{font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.apt th button{all:unset;cursor:pointer;text-decoration:underline dotted}
+.apt td.num{text-align:right;white-space:nowrap}
+.apt .score{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body)}
+.apt .yes{color:var(--color-ok)} .apt .meh{color:var(--color-warn)} .apt .no{color:var(--color-fg-muted)}
+.apt .note{color:var(--color-fg-muted);display:block;margin-top:2px}
+.apt td.num .note{white-space:normal;max-width:16ch;margin-left:auto}
+.apt details{font-size:var(--cds-font-size-body);color:var(--color-fg-muted)}
+.apt details ul{margin:var(--cds-gap-sm) 0;padding-left:1.2em}
+.apt .weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md) var(--cds-gap-lg);margin-top:var(--cds-gap-sm)}
+.apt .weights label{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption)}
+.apt .weights .wrow{display:flex;justify-content:space-between;color:var(--color-fg)}
+.apt .weights .wval{font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.apt .weights input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;margin:6px 0;border-radius:4px;cursor:pointer;background:linear-gradient(90deg,transparent var(--p,50%),var(--color-border-line) var(--p,50%)),linear-gradient(90deg,var(--color-danger,#d0453a),var(--color-warn,#e0a030) 50%,var(--color-ok,#2e9d5b))}
+.apt .weights input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--color-bg);border:2px solid var(--color-fg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.apt .weights input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--color-bg);border:2px solid var(--color-fg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.apt .weights input[type=range]::-moz-range-track{background:transparent}
+.apt .weights input[type=range]:focus-visible{outline:2px solid var(--color-fg);outline-offset:3px}
+.apt .wbar{display:flex;justify-content:space-between;align-items:center;gap:var(--cds-gap-md);flex-wrap:wrap}
+.apt .wbar button{font:inherit;font-size:var(--cds-font-size-caption);background:var(--color-bg);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);cursor:pointer}
+.apt .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.apt .rank-box{position:relative;min-height:340px}
+.apt .rank-box svg{display:block;width:100%}
+.apt .rank-box text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.apt .rank-box text.lab{fill:var(--color-fg)}
+.apt .tip.ph{width:300px;max-width:calc(100vw - 24px)}
+.apt .tip .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.apt .tip figure{margin:0}
+.apt .tip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--color-border-line)}
+.apt .tip figcaption{font-size:11px;color:var(--cds-text-secondary);margin-top:1px}
+.apt .mapwrap{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,1fr);gap:var(--cds-gap-lg);align-items:start}
+@media (max-width:720px){.apt .mapwrap{grid-template-columns:1fr}}
+.apt .map-frame{position:relative;width:100%}
+.apt .map-view{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:var(--cds-radius);border:1px solid var(--color-border-line);background:#f2efe9;touch-action:none;cursor:grab}
+.apt .map-view:active{cursor:grabbing}
+.apt .map-stage{position:absolute;inset:0}
+.apt .map-stage img{position:absolute;left:0;top:0;display:block;max-width:none;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
+.apt .map-stage svg{position:absolute;left:0;top:0;overflow:hidden}
+.apt .map-stage path.case{fill:none;stroke:#fff;stroke-width:calc(6px * var(--sw,1));stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.apt .map-stage path.line{fill:none;stroke:#0f9d58;stroke-width:calc(3.5px * var(--sw,1));stroke-linecap:round;stroke-linejoin:round}
+.apt .map-stage path.hit{fill:none;stroke:transparent;stroke-width:calc(14px * var(--sw,1));cursor:pointer}
+.apt .map-stage g.trail.on path.line{stroke:#d81b60;stroke-width:calc(5px * var(--sw,1))}
+.apt .map-dots{position:absolute;inset:0;pointer-events:none}
+.apt .map-dot{position:absolute;pointer-events:auto;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);color:#fff;font:600 10px/14px var(--font-anthropic-sans);text-align:center;padding:0;cursor:pointer;transition:transform .15s}
+.apt .map-dot:hover,.apt .map-dot:focus-visible{transform:scale(1.35);z-index:150 !important}
+.apt .map-gym{position:absolute;pointer-events:auto;width:10px;height:10px;margin:-6px 0 0 -6px;background:#666;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transform:rotate(45deg);cursor:default}
+.apt .map-gym:hover,.apt .map-gym:focus-visible{background:#222;outline:none}
+.apt .map-ctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:160}
+.apt .map-ctl button{width:32px;height:32px;border-radius:6px;border:1px solid rgba(0,0,0,.2);background:#fff;color:#222;font:600 18px/1 var(--font-anthropic-sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.apt .map-ctl button.rs{font-size:11px}
+.apt .map-dest{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);background:#222;color:#fff;font:600 11px/1 var(--font-anthropic-sans);padding:4px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.4);z-index:120;margin-top:-5px}
+.apt .map-dest::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#222}
+.apt .trailctl .wrow{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);color:var(--color-fg)}
+.apt .trailctl{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-sm)}
+.apt .trailctl input{width:100%;accent-color:#0f9d58}
+.apt .traillist{list-style:none;margin:0;padding:0 4px 0 0;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;font-size:var(--cds-font-size-caption)}
+.apt .traillist li{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);padding:3px 6px;border-radius:4px;cursor:pointer;color:var(--color-fg)}
+.apt .traillist li:hover{background:var(--color-border-line)}
+.apt .traillist .mi{color:var(--color-fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.apt .sw-trail{display:inline-block;width:16px;height:4px;border-radius:2px;background:#0f9d58}
+.apt .sw-gym{display:inline-block;width:9px;height:9px;margin:0 3px;background:#666;border:1.5px solid #fff;box-shadow:0 0 0 1px #999;transform:rotate(45deg)}
+.apt .sw{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:middle}
+.apt .map-side{max-width:440px;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.apt .map-side .key{display:flex;align-items:center;gap:var(--cds-gap-xs)}
+.apt .map-side .sw{width:12px;height:12px}
+.apt .credit{font-size:11px}
+.apt #ranking{position:relative}
+.apt .tip-host{position:absolute;left:0;top:0;width:0;height:0}
+.apt td .namecell{display:inline-block;cursor:default}
+.apt .empty{color:var(--color-fg-muted);padding:var(--cds-pad-md)}
+.apt #intro{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-lg);flex-wrap:wrap}
+.apt .intro-main{flex:1 1 420px;min-width:0}
+.apt .afford{flex:0 0 230px;display:flex;flex-direction:column;gap:var(--cds-gap-xs);padding:var(--cds-pad-md);font-size:var(--cds-font-size-caption)}
+.apt .afford label{color:var(--color-fg-muted)}
+.apt .afford input{font:inherit;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums;width:100%;box-sizing:border-box;padding:var(--cds-pad-xs) var(--cds-pad-sm);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg)}
+.apt .afford-out{color:var(--color-fg-muted)}
+.apt .afford-out .range{display:block;font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);color:var(--color-fg);font-variant-numeric:tabular-nums}
+.apt .afford{--afford-red:var(--color-danger,#d0453a)}
+.apt .afford-out .range .hot{color:var(--afford-red)}
+.apt .afford-bar{position:relative;height:8px;margin-top:var(--cds-gap-xs);border-radius:4px;background:linear-gradient(90deg,var(--color-ok) 0%,var(--color-ok) 28%,var(--color-warn) var(--cap,53%),var(--afford-red) 100%)}
+.apt .afford-bar .tick{position:absolute;left:var(--cap,53%);top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--color-fg);border-radius:1px}
+.apt .afford-scale{position:relative;height:2.6em;font-variant-numeric:tabular-nums;line-height:1.3}
+.apt .afford-scale>span{position:absolute;top:2px;display:flex;flex-direction:column}
+.apt .afford-scale .lo{left:0}
+.apt .afford-scale .hi{right:0;align-items:flex-end;color:var(--afford-red)}
+.apt .afford-scale .mid{transform:translateX(-50%);align-items:center;color:var(--color-fg)}
+.apt .afford-scale .p{font-size:11px;opacity:.8}
+.apt .afford-note{display:block}
+
+/* ---- Site-theme overrides ---- */
+.apt h1 { line-height: 1.15; font-weight: 600 !important; letter-spacing: -.01em; }
+.apt h2 { font-family: var(--display); letter-spacing: .01em; }
+.apt .card { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset; }
+.apt .kpi-val { font-weight: 600 !important; }
+.apt .lede b { color: var(--text); }
+.apt details summary { cursor: pointer; color: var(--text); font-weight: 600; }
+.apt details li { margin-bottom: 6px; }
+.apt .map-dot { color: #0A0A0A !important; }
+.apt .map-view { background: #e9e5dc; }
+.apt .map-ctl button { background: #1A191D; color: var(--text); border-color: rgba(245, 245, 240, .18); }
+.apt .tip { color: var(--text); }
+.apt .dash-skeleton { opacity: .5; }
+.apt .weights input[type=range]::-webkit-slider-thumb { background: var(--text); border-color: var(--bg); }
+.apt .weights input[type=range]::-moz-range-thumb { background: var(--text); border-color: var(--bg); }
+

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartment search: Beverly to Wakefield · William Dooling</title>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="32x32">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/quicksand-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/inter-latin.woff2">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="page">
+  <nav class="topbar" aria-label="Site">
+    <a href="/">William Dooling</a>
+    <span class="snap">Snapshot · data gathered Dec 13–14, 2026</span>
+  </nav>
+  <div class="apt">
+    <header id="intro">
+      <div class="intro-main">
+      <h1>Apartment search: Beverly to Wakefield, MA</h1>
+      <p class="lede">Dog-friendly studios and 1-bedrooms across Beverly, Salem, Danvers, Peabody, Lynnfield, Wakefield and Hamilton, from managed apartment communities to rented condos, townhouses and houses, ranked by what matters most: a grocery store nearby, a dog area, a gym close by, walkability, a running trail, the commute to Ruggles (78 Water St), low rent and a pool. Right now <b data-draw="topname" class="dash-skeleton">—</b> ranks first.</p>
+      </div>
+      <div class="afford card">
+        <label for="salary">Yearly pretax salary</label>
+        <input id="salary" type="text" inputmode="numeric" placeholder="e.g. 85,000" autocomplete="off">
+        <div class="afford-out" data-draw="afford" data-source="scored" aria-live="polite">Type a salary to see a rent range.</div>
+      </div>
+    </header>
+  
+    <section class="card" id="map" data-embeddable="">
+      <h2>Where they are</h2>
+      <div class="mapwrap">
+        <div class="map-frame" data-draw="mapdots" data-source="scored gyms trails" role="group" aria-label="Zoomable map of the places, gyms and running trails"></div>
+        <div class="map-side">
+          <p>Each dot is a place, numbered by its current rank and colored by type. Hover a dot for its score and photos, and click it to open the website. Gray diamonds are gyms: hover one for its name.</p>
+          <p>Scroll to zoom in and out, and click and drag to move around. Zoom all the way out to see the whole area, from Wakefield and Lynnfield in the west to Manchester-by-the-Sea in the east, and north to Topsfield and Hamilton. The black tag marks Ruggles, at 78 Water St.</p>
+          <span class="key"><span class="sw sw-t0"></span>Apartment community</span>
+          <span class="key"><span class="sw sw-t1"></span>Townhouse</span>
+          <span class="key"><span class="sw sw-t2"></span>Condo</span>
+          <span class="key"><span class="sw sw-t3"></span>House</span>
+          <span class="key"><span class="sw-gym"></span>Gym</span>
+          <span class="key"><span class="sw-trail"></span>Running trail</span>
+          <label class="trailctl" hidden><span class="wrow"><span>Show trails with at least</span><span class="wval" data-draw="trailmin">—</span></span><input type="range" min="0" max="20" step="0.5" id="trail-min" aria-label="Minimum trail length in miles"></label>
+          <ul class="traillist" hidden data-draw="traillist" data-source="trails" aria-label="Trails shown on the map"></ul>
+          <p class="credit">Map data © OpenStreetMap contributors</p>
+        </div>
+      </div>
+    </section>
+  
+    <section class="card" id="priorities">
+      <div class="wbar">
+        <h2>Your priorities</h2>
+        <button type="button" id="w-reset">Reset to defaults</button>
+      </div>
+      <div class="weights">
+        <label><span class="wrow"><span>Grocery nearby</span><span class="wval" data-draw="wval" data-k="wGrocery">—</span></span><input type="range" min="0" max="50" step="1" data-w="wGrocery" aria-label="Grocery weight"></label>
+        <label><span class="wrow"><span>Dog area</span><span class="wval" data-draw="wval" data-k="wDog">—</span></span><input type="range" min="0" max="50" step="1" data-w="wDog" aria-label="Dog area weight"></label>
+        <label><span class="wrow"><span>Nearby gym</span><span class="wval" data-draw="wval" data-k="wGym">—</span></span><input type="range" min="0" max="50" step="1" data-w="wGym" aria-label="Nearby gym weight"></label>
+        <label><span class="wrow"><span>Walkability</span><span class="wval" data-draw="wval" data-k="wWalk">—</span></span><input type="range" min="0" max="50" step="1" data-w="wWalk" aria-label="Walkability weight"></label>
+        <label><span class="wrow"><span>Pool</span><span class="wval" data-draw="wval" data-k="wPool">—</span></span><input type="range" min="0" max="50" step="1" data-w="wPool" aria-label="Pool weight"></label>
+        <label><span class="wrow"><span>Running trail</span><span class="wval" data-draw="wval" data-k="wTrail">—</span></span><input type="range" min="0" max="50" step="1" data-w="wTrail" aria-label="Running trail weight"></label>
+        <label><span class="wrow"><span>Commute to Ruggles</span><span class="wval" data-draw="wval" data-k="wCommute">—</span></span><input type="range" min="0" max="50" step="1" data-w="wCommute" aria-label="Commute weight"></label>
+        <label><span class="wrow"><span>Low rent</span><span class="wval" data-draw="wval" data-k="wCost">—</span></span><input type="range" min="0" max="50" step="1" data-w="wCost" aria-label="Low rent weight"></label>
+      </div>
+    </section>
+  
+    <section class="kpis" id="kpis">
+      <div class="card" id="kpi-count" data-embeddable="">
+        <div class="kpi-label">Dog-friendly places tracked</div>
+        <div class="kpi-val dash-skeleton" data-draw="kpi-count" data-source="summary" data-field="count" data-row="0">—</div>
+        <div class="kpi-sub">Every one allows dogs; check each size and breed rule</div>
+      </div>
+      <div class="card" id="kpi-median" data-embeddable="">
+        <div class="kpi-label">Median starting rent</div>
+        <div class="kpi-val dash-skeleton" data-draw="kpi-median" data-source="summary" data-field="medianRent" data-row="0">—</div>
+        <div class="kpi-sub">Lowest listed studio or 1BR price at each place</div>
+      </div>
+      <div class="card" id="kpi-top" data-embeddable="">
+        <div class="kpi-label">Top pick right now</div>
+        <div class="kpi-val kpi-name dash-skeleton" data-draw="kpi-top" data-source="summary" data-field="top" data-row="0">—</div>
+        <div class="kpi-sub">Score <span data-draw="kpi-topscore" data-source="summary" data-field="topScore" data-row="0">—</span> of 100 with your weights</div>
+      </div>
+      <div class="card" id="kpi-dog" data-embeddable="">
+        <div class="kpi-label">With an on-site dog area</div>
+        <div class="kpi-val dash-skeleton" data-draw="kpi-dog" data-source="summary" data-field="dogAreaCount" data-row="0">—</div>
+        <div class="kpi-sub">A dog run or pet play area listed on the property's own site</div>
+      </div>
+    </section>
+  
+    <div class="two">
+    <section class="card" id="rank-chart" data-embeddable="">
+      <h2>Ranking by score</h2>
+      <p class="lede">Bars reorder live as you change the weights. Click a bar to open the website.</p>
+      <div class="rank-box" data-draw="rankbars" data-source="scored" role="img" aria-label="Horizontal bar chart ranking each place by score"></div>
+    </section>
+    <section class="card" id="value-chart" data-embeddable="">
+      <h2>Score vs. starting rent</h2>
+      <p class="lede">Up and to the left is the best value. Click a bubble to open that place's website.</p>
+      <div class="chart-box" data-draw="scatter" data-source="scored" role="img" aria-label="Scatter chart of each place's score against its starting rent"></div>
+    </section>
+    </div>
+  
+    <section class="card" id="ranking">
+      <div class="tip-host" data-draw="tabletip" data-source="scored"></div>
+      <h2>Ranked places</h2>
+      <div class="controls">
+        <label>Town <select class="dash-select" data-draw="town" aria-label="Town"></select></label>
+        <label>Area <select class="dash-select" data-draw="area" aria-label="Area"></select></label>
+        <label>Type <select class="dash-select" data-draw="ptype" aria-label="Property type"></select></label>
+        <label><input type="checkbox" id="f-dog"> On-site dog area</label>
+        <label><input type="checkbox" id="f-gym"> Gym within 0.5 mi</label>
+        <label><input type="checkbox" id="f-grocery"> Grocery close by</label>
+      </div>
+      <div class="table-wrap">
+        <table data-source="scored" data-row-key="name">
+          <thead><tr>
+            <th>#</th>
+            <th data-field="name">Place</th>
+            <th data-field="score"><button type="button" data-sort="score">Score</button></th>
+            <th data-field="rentMin"><button type="button" data-sort="rentMin">Rent from</button></th>
+            <th data-field="sqftMax"><button type="button" data-sort="sqftMax">Sq ft</button></th>
+            <th data-field="type">Type</th>
+            <th data-field="waterAmMax"><button type="button" data-sort="waterAmMax">To Ruggles (8 AM)</button></th>
+            <th data-field="grocery">Grocery</th>
+            <th data-field="dogArea">Dog area</th>
+            <th data-field="gym">Gym</th>
+            <th data-field="walk">Walkable</th>
+            <th data-field="pool">Pool</th>
+            <th data-field="trail">Running trail</th>
+            <th data-field="dogPolicy">Dogs</th>
+          </tr></thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  
+    <details id="method">
+      <summary>How the score works, and how fresh this is</summary>
+      <ul>
+        <li>Dog friendly is required, so every place here allows dogs. Size, breed and fee rules vary, and the three private rentals in Beverly and Salem take small dogs only.</li>
+        <li>Each criterion is rated 0 to 3 (none, weak, good, great), then weighted by the sliders at the top (defaults: grocery nearby 25, dog area 20, nearby gym 15, walkability 10, running trail 10, commute 10, low rent 10, pool 5). The score is the weighted average scaled to 100, so a perfect place is always 100. Slider changes apply to your view only.</li>
+        <li>Commute is rated from the 8 AM upper end of the drive to Ruggles: full marks at 10 minutes or less, none at 45 minutes or more, and in between in proportion.</li>
+        <li>Low rent uses each place's lowest listed studio or 1BR price. With a salary typed in the box at the top, rent at 25% of gross monthly pay or less gets full marks and 40% or more gets none, in proportion between, so 33% earns a bit under half. Without a salary, the cheapest place gets full marks and the most expensive none. The salary stays in your browser and is never saved. A place with no listed price (Lynnfield Commons) is scored without this criterion.</li>
+        <li>Grocery: Great means a supermarket within 0.5 mi, Good within 1 mi, Weak within 2 mi, straight-line. Supermarkets come from OpenStreetMap, plus the Stop &amp; Shop on Elliott St in Beverly and the Big Y on Lowell St in Peabody, which the map data is missing (found on Google Maps). Convenience stores, small markets and natural-food shops, such as Steve's Quality Market and Congress Street Market in Salem and Professor's Market in Wakefield, don't count. Danvers Fresh Marketplace on Elm St is in the map data but not on Google Maps, so it's left out.</li>
+        <li>Dog area: Great means the property's own website lists an on-site dog park, dog run or pet play area. Good means a public dog park within about 250 m, Weak means one within about 500 m or only pet waste stations, and None means nothing closer. Pet spas and pet wash rooms don't count. Public dog parks come from OpenStreetMap: none is mapped in Beverly, so for Beverly places the nearest are in Salem (Leslie's Retreat Park) and Danvers. Swampscott and Marblehead have dog parks near the south end of Salem. Wakefield has one, the Peter J. May Memorial Dog Park. Lore's pet play area and Grayson Lofts' dog park are listed on apartments.com but not on the properties' own sites, so they don't count. The Basin's dog park counts because it is pictured in the gallery on its own (Equity) site.</li>
+        <li>Nearby gym: Great means an on-site fitness center (from the property's site or listing) or a gym within about a 5-minute walk, Good within 0.5 mi, Weak within 1 mi, straight-line. Gyms are OpenStreetMap fitness centers that Google Maps showed open on Dec 13, 2026, plus four Beverly gyms the map data is missing: Greater Beverly YMCA, Reck Fitness, Iron Village Strength &amp; Conditioning and CrossFit Route 1A, and three in or near Salem: White Wolf Fitness, CrossFit Ironspider and Orangetheory in Swampscott, and four in Danvers: Crunch Fitness, Danvers Community YMCA, CrossFit East Coast and Treehouse School of Fitness. The Prince St gym mapped as Boston North Fitness Center now trades as Choice Fitness Elite. School and college gyms and personal-training, yoga and Pilates studios are left out, and so is the Danvers Orangetheory, which has closed. The Dodge St gym mapped as Blink Fitness now trades as Flash Fitness. For the towns added on Dec 14, gyms come from Google Maps that day: Choice Fitness Elite and KMF Strong on Route 1 and Lift Fitness and DiHard Fitness in Peabody; Planet Fitness, Mt. Olympus Gym, QB Fitness, MG Fitness and Sweat Fixx in Wakefield; LA Fitness in Melrose; Planet Fitness in Saugus; and Hamilton Athletic Club. The eaves Peabody site lists no fitness center, so it is rated on the nearest outside gym (Life Time).</li>
+        <li>Walkability is the Local Logic score on apartments.com (for McKay, which apartments.com wouldn't load, the Walk Score shown on Zillow): 80 and up is Great, 60 to 79 Good, 40 to 59 Weak, under 40 None.</li>
+        <li>Running trail: Great means a trail or trail network at least 1 mi long within 0.5 mi, Good within 1 mi, Weak within 2 mi, straight-line. Trails come from OpenStreetMap: rail trails and greenways at their full mapped length, and park trail networks such as Beverly Commons, Sally Milligan, Long Hill, Moraine Farm, Salem Woods, Forest River, Endicott Park, Lynn Woods, Breakheart, Reedy Meadow, Harold Parker State Forest, Bradley Palmer and Appleton Farms, plus the Lake Quannapowitt loop in Wakefield (measured along the mapped shoreline, about 3.4 mi). On-road bike routes, and waterfront parks such as Salem Willows, are left out.</li>
+        <li>Commute times are Google Maps' "typically" driving ranges to Ruggles at 78 Water St, departing on Wednesday, Dec 16, 2026 at 8 AM, with 11 AM beneath. Walking time is shown where it's under about 30 minutes. No place outside Beverly is that close: even downtown Salem is about 45 minutes on foot. Sorting and the commute rating use the 8 AM upper end.</li>
+        <li>Rents and amenities were gathered on Dec 13 and 14, 2026 from property websites, RentCafe and apartments.com (Zillow for McKay), and show the studio and 1BR range. Rents change daily and often exclude fees and parking, so confirm prices, availability and pet rules before touring.</li>
+        <li>Sq ft is the range across each place's studio and 1BR floor plans, available or not, from apartments.com on Dec 14, 2026, so the unit at the "from" price may be at either end. Clicking the header sorts largest first. Where apartments.com wouldn't load, sizes come from the property's own site (Jayden, 14 North) or from other listing sites found by web search (Halstead Beverly Townhomes, McKay, River Drive, 20 Locust St, Everly). Two Basin plans listed at about 200 sq ft look like typos and are left out.</li>
+        <li>The search covered all of Beverly, Salem, Danvers and Wenham. Wenham had no dog-friendly studio or 1-bedroom for rent on apartments.com or Zillow on Dec 13: its only 1BR listing allows no pets. Danvers places come from apartments.com and RentCafe. Left out in Danvers: 240 Conant and the 23 Prince St townhomes (2BR and up only), single units that allow no pets or are 2BR, Holten House and a rear 1BR at 242 Maple St (no pet rules posted), and income-restricted housing listings such as Conifer Hill Commons. No dog-friendly studio or 1-bedroom was listed in Beverly Farms, Prides Crossing or Ryal Side on Dec 13. Four more Beverly 1-bedrooms seen on Zillow were checked: McKay is included, 8 Enon St allows no pets, and the 412 Cabot St and 505 Cabot St listings had come down or couldn't be opened, so their pet rules couldn't be confirmed. Salem places come from apartments.com's dog-friendly studio and 1BR search, checked against each property's own site. Listings that turned out to be 2BR only (Vavel, River Properties, University Square South) or cats only (Salem Highlands) are left out, and so are a room in a shared unit and a 3-month furnished stay.</li>
+        <li>On Dec 14 the search was extended north and west to Peabody, Lynnfield, Wakefield, Middleton, Topsfield and Hamilton, from apartments.com, RentCafe and each property's own site. Topsfield had only a 2BR for rent. Middleton had nothing on apartments.com, and its two 1BRs on Zillow (6 Jordan Ln and 12 Lake St) couldn't be opened past Zillow's bot check, so their pet rules couldn't be confirmed and they are left out. Some notes on the new places: Ezio's Place allows dogs per apartments.com, but its Zillow listing says one small dog only. Colonial Point is listed with HUD, so ask whether income limits apply. Lynnfield Commons lists no 1BR price right now. The Miles lists an on-site dog park but no pet fees or limits. Places in Saugus, Stoneham, Reading, Woburn, Melrose, Wilmington and North Andover are outside the area and left out.</li>
+        <li>Photos are from each property's website, and for Enterprise, Burnham, Beverly Commons and Lynnfield Commons from their RentCafe listings, saved in December 2026. Where a site had no shot of a category, the closest match is used. No photos could be saved for the four private rentals, 1 Harbor St, 20 Locust St, Ezio's Place, Colonial Point (no property websites) or River Drive Apartments (its gallery page blocked access), and Grove Street Landing's site shows only stock images, so it has none. Map positions come from each address, on an OpenStreetMap basemap.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="js/dash.js?v=1"></script>
+<script src="js/app1.js?v=1"></script>
+<script src="js/app2.js?v=1"></script>
+<script src="js/app3.js?v=1"></script>
+</body>
+</html>
