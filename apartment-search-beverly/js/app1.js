@@ -5,7 +5,7 @@ dash.calc('scored', {
   fn: (listings) => {
     const p = dash.params();
     const num = (v, d) => (v === undefined || v === null || v === '' || isNaN(Number(v))) ? d : Number(v);
-    const weights = {grocery: num(p.wGrocery, 25), dogArea: num(p.wDog, 20), gym: num(p.wGym, 15), walk: num(p.wWalk, 10), pool: num(p.wPool, 5), trail: num(p.wTrail, 10), commuteRating: num(p.wCommute, 10), costRating: num(p.wCost, 10)};
+    const weights = {grocery: num(p.wGrocery, 25), dogArea: num(p.wDog, 18), gym: num(p.wGym, 20), walk: num(p.wWalk, 10), pool: num(p.wPool, 1), trail: num(p.wTrail, 10), commuteRating: num(p.wCommute, 15), costRating: num(p.wCost, 30)};
     const clamp3 = (v) => Math.max(0, Math.min(3, v));
     // Commute: 8 AM upper end, full marks at 10 min or less, none at 45 min or more.
     const commute = (r) => r.waterAmMax == null ? null : clamp3(3 * (45 - Number(r.waterAmMax)) / 35);
@@ -67,7 +67,7 @@ window.aptRating = (v, kind) => {
 };
 window.aptRange = (lo, hi) => lo == null ? '—' : (lo === hi || hi == null ? lo + ' min' : lo + '–' + hi + ' min');
 
-window.aptW = {wGrocery: 25, wDog: 20, wGym: 15, wWalk: 10, wPool: 5, wTrail: 10, wCommute: 10, wCost: 10};
+window.aptW = {wGrocery: 25, wDog: 18, wGym: 20, wWalk: 10, wPool: 1, wTrail: 10, wCommute: 15, wCost: 30};
 window.aptTrailDefault = 1;
 // Slider fill: the red-to-green track shows up to the thumb, gray after it.
 window.aptFill = (el) => { const max = Number(el.max) || 50; el.style.setProperty('--p', (Number(el.value) / max * 100).toFixed(1) + '%'); };
